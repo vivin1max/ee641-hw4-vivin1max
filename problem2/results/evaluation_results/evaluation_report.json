@@ -1,0 +1,46 @@
+{
+    "performance_metrics": {
+        "mean_reward": -0.3799999999999997,
+        "std_reward": 18.864967532439596,
+        "success_rate": 0.0
+    },
+    "communication_analysis": {
+        "agent_A_mean": 0.4845226778656244,
+        "agent_A_std": 0.07282698391003443,
+        "agent_B_mean": 0.6810515856862068,
+        "agent_B_std": 0.10558838056431882
+    },
+    "generalization_results": {
+        "num_configs": 5,
+        "episodes_per_config": 20,
+        "configs": [
+            {
+                "config_id": 0,
+                "mean_reward": 9.7,
+                "success_rate": 0.0
+            },
+            {
+                "config_id": 1,
+                "mean_reward": -4.475,
+                "success_rate": 0.0
+            },
+            {
+                "config_id": 2,
+                "mean_reward": -0.2749999999999986,
+                "success_rate": 0.0
+            },
+            {
+                "config_id": 3,
+                "mean_reward": -4.685,
+                "success_rate": 0.0
+            },
+            {
+                "config_id": 4,
+                "mean_reward": 4.555000000000001,
+                "success_rate": 0.0
+            }
+        ],
+        "overall_mean_reward": 0.9640000000000004,
+        "overall_success_rate": 0.0
+    }
+}

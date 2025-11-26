@@ -1,0 +1,33 @@
+{
+    "num_configs": 5,
+    "episodes_per_config": 20,
+    "configs": [
+        {
+            "config_id": 0,
+            "mean_reward": 9.7,
+            "success_rate": 0.0
+        },
+        {
+            "config_id": 1,
+            "mean_reward": -4.475,
+            "success_rate": 0.0
+        },
+        {
+            "config_id": 2,
+            "mean_reward": -0.2749999999999986,
+            "success_rate": 0.0
+        },
+        {
+            "config_id": 3,
+            "mean_reward": -4.685,
+            "success_rate": 0.0
+        },
+        {
+            "config_id": 4,
+            "mean_reward": 4.555000000000001,
+            "success_rate": 0.0
+        }
+    ],
+    "overall_mean_reward": 0.9640000000000004,
+    "overall_success_rate": 0.0
+}
