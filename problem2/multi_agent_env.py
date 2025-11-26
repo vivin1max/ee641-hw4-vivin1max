@@ -3,24 +3,8 @@ from typing import Tuple, Optional, List
 
 
 class MultiAgentEnv:
-    """
-    Two-agent cooperative gridworld with partial observations.
-
-    Agents must coordinate to simultaneously reach a target cell.
-    Each agent observes a 3x3 local patch and exchanges communication signals.
-    """
-
     def __init__(self, grid_size: Tuple[int, int] = (10, 10), obs_window: int = 3,
                  max_steps: int = 50, seed: Optional[int] = None):
-        """
-        Initialize multi-agent environment.
-
-        Args:
-            grid_size: Tuple defining grid dimensions (default 10x10)
-            obs_window: Size of local observation window (must be odd, default 3)
-            max_steps: Maximum steps per episode
-            seed: Random seed for reproducibility
-        """
         self.grid_size = grid_size
         self.obs_window = obs_window
         self.max_steps = max_steps
@@ -69,18 +53,6 @@ class MultiAgentEnv:
                 count += 1
 
     def reset(self) -> Tuple[np.ndarray, np.ndarray]:
-        """
-        Reset environment to initial state.
-
-        Returns:
-            obs_A: Observation for Agent A (11-dimensional vector)
-            obs_B: Observation for Agent B (11-dimensional vector)
-
-        Observation format:
-        - Elements 0-8: Flattened 3x3 grid patch (row-major order)
-        - Element 9: Communication signal from other agent
-        - Element 10: Normalized L2 distance between agents
-        """
         self.step_count = 0
         self.comm_signals = [0.0, 0.0]
         
@@ -97,20 +69,6 @@ class MultiAgentEnv:
 
     def step(self, action_A: int, action_B: int, comm_A: float, comm_B: float) -> \
             Tuple[Tuple[np.ndarray, np.ndarray], float, bool]:
-        """
-        Execute one environment step.
-
-        Args:
-            action_A: Agent A's movement action (0:Up, 1:Down, 2:Left, 3:Right, 4:Stay)
-            action_B: Agent B's movement action
-            comm_A: Communication signal from Agent A to B
-            comm_B: Communication signal from Agent B to A
-
-        Returns:
-            observations: Tuple of (obs_A, obs_B), each 11-dimensional
-            reward: +10 if both agents at target, +2 if one agent at target, -0.1 per step
-            done: True if both agents at target or max steps reached
-        """
         # Update positions
         new_pos_A = self._apply_action(self.agent_positions[0], action_A)
         new_pos_B = self._apply_action(self.agent_positions[1], action_B)
@@ -145,15 +103,6 @@ class MultiAgentEnv:
         return (obs_A, obs_B), reward, done
 
     def _get_observation(self, agent_idx: int) -> np.ndarray:
-        """
-        Extract local observation for an agent.
-
-        Args:
-            agent_idx: Agent index (0 for A, 1 for B)
-
-        Returns:
-            observation: 11-dimensional vector
-        """
         pos = self.agent_positions[agent_idx]
         other_idx = 1 - agent_idx
         other_pos = self.agent_positions[other_idx]
@@ -182,15 +131,7 @@ class MultiAgentEnv:
         return obs.astype(np.float32)
 
     def _is_valid_position(self, pos: Tuple[int, int]) -> bool:
-        """
-        Check if position is valid (in bounds and not obstacle).
-
-        Args:
-            pos: (row, col) position
-
-        Returns:
-            True if valid position
-        """
+ 
         r, c = pos
         if not (0 <= r < self.grid_size[0] and 0 <= c < self.grid_size[1]):
             return False
@@ -199,16 +140,7 @@ class MultiAgentEnv:
         return True
 
     def _apply_action(self, pos: Tuple[int, int], action: int) -> Tuple[int, int]:
-        """
-        Apply movement action to position.
 
-        Args:
-            pos: Current position (row, col)
-            action: Movement action (0-4)
-
-        Returns:
-            new_pos: Updated position (stays same if invalid)
-        """
         # 0: Up (-1, 0), 1: Down (+1, 0), 2: Left (0, -1), 3: Right (0, +1), 4: Stay
         deltas = [(-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)]
         delta = deltas[action]
@@ -220,12 +152,6 @@ class MultiAgentEnv:
         return pos
 
     def _find_free_cells(self) -> List[Tuple[int, int]]:
-        """
-        Find all free cells in the grid.
-
-        Returns:
-            List of (row, col) positions that are free
-        """
         free_cells = []
         for r in range(self.grid_size[0]):
             for c in range(self.grid_size[1]):
@@ -234,9 +160,6 @@ class MultiAgentEnv:
         return free_cells
 
     def render(self) -> None:
-        """
-        Render current environment state.
-        """
         print(f"Step: {self.step_count}")
         print(f"Comm A->B: {self.comm_signals[0]:.2f}, Comm B->A: {self.comm_signals[1]:.2f}")
         

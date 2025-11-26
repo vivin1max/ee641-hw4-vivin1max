@@ -14,13 +14,6 @@ class MultiAgentEvaluator:
     """
 
     def __init__(self, checkpoint_path: str, render: bool = False):
-        """
-        Initialize evaluator.
-
-        Args:
-            checkpoint_path: Path to saved model checkpoint
-            render: Whether to render episodes
-        """
         self.render_env = render
         self.device = torch.device("cpu")
         
@@ -42,12 +35,6 @@ class MultiAgentEvaluator:
         self.agent_B.eval()
 
     def run_episode(self) -> dict:
-        """
-        Run single evaluation episode.
-
-        Returns:
-            Episode statistics and data
-        """
         obs_A, obs_B = self.env.reset()
         done = False
         episode_reward = 0
@@ -112,9 +99,6 @@ class MultiAgentEvaluator:
         }
 
     def evaluate(self, num_episodes: int = 100):
-        """
-        Run full evaluation suite.
-        """
         os.makedirs("results/evaluation_results", exist_ok=True)
         
         results = []
@@ -144,9 +128,6 @@ class MultiAgentEvaluator:
         self.analyze_communication(results, "results/evaluation_results/communication_analysis.json")
 
     def plot_trajectories(self, episode_data: dict, save_path: str):
-        """
-        Visualize agent trajectories.
-        """
         grid = np.array(episode_data['grid'])
         traj_A = np.array(episode_data['traj_A'])
         traj_B = np.array(episode_data['traj_B'])
@@ -171,10 +152,7 @@ class MultiAgentEvaluator:
         plt.close()
 
     def analyze_communication(self, results: list, save_path: str):
-        """
-        Analyze communication patterns.
-        """
-        # Simple analysis: Mean/Std of signals
+        # Mean/Std of signals
         all_comm_A = np.concatenate([r['comm_A'] for r in results])
         all_comm_B = np.concatenate([r['comm_B'] for r in results])
         
@@ -189,12 +167,6 @@ class MultiAgentEvaluator:
             json.dump(analysis, f, indent=4)
 
     def plot_communication_heatmap(self, num_samples: int = 500):
-        """
-        Plot communication signal heatmaps for both agents.
-        
-        Args:
-            num_samples: Number of environment resets to sample
-        """
         grid_size = self.env.grid_size
         comm_map_A = np.zeros(grid_size)
         comm_map_B = np.zeros(grid_size)
@@ -257,16 +229,6 @@ class MultiAgentEvaluator:
         print("Saved communication heatmap to results/evaluation_results/comm_heatmap.png")
 
     def test_generalization(self, num_configs: int = 5, episodes_per_config: int = 20):
-        """
-        Test generalization to new obstacle configurations.
-        
-        Args:
-            num_configs: Number of different obstacle configurations to test
-            episodes_per_config: Number of episodes per configuration
-            
-        Returns:
-            Summary dict with generalization results
-        """
         generalization_results = []
         
         for config_idx in range(num_configs):
@@ -342,15 +304,6 @@ class MultiAgentEvaluator:
 
 
 def load_trained_models(checkpoint_path: str):
-    """
-    Load trained agent models from checkpoint.
-    
-    Args:
-        checkpoint_path: Path to saved checkpoint
-        
-    Returns:
-        Tuple of (agent_A, agent_B, args)
-    """
     device = torch.device("cpu")
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     
@@ -371,14 +324,6 @@ def load_trained_models(checkpoint_path: str):
 
 
 def create_evaluation_report(performance: dict, comm_analysis: dict, generalization: dict):
-    """
-    Create comprehensive evaluation report.
-    
-    Args:
-        performance: Performance metrics
-        comm_analysis: Communication analysis results
-        generalization: Generalization test results
-    """
     report = {
         'performance_metrics': performance,
         'communication_analysis': comm_analysis,
@@ -392,9 +337,6 @@ def create_evaluation_report(performance: dict, comm_analysis: dict, generalizat
 
 
 def main():
-    """
-    Main evaluation function.
-    """
     parser = argparse.ArgumentParser()
     parser.add_argument('--checkpoint', type=str, required=True, help='Path to model checkpoint')
     parser.add_argument('--num_episodes', type=int, default=100, help='Number of episodes')
@@ -432,7 +374,7 @@ def main():
     print("\nCreating evaluation report...")
     create_evaluation_report(performance, comm_analysis, generalization_results)
     
-    print("\n✓ Evaluation complete!")
+    print("\nEvaluation complete!")
 
 
 if __name__ == "__main__":

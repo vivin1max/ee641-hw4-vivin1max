@@ -13,16 +13,6 @@ from replay_buffer import ReplayBuffer
 
 
 def apply_observation_mask(obs: np.ndarray, mode: str) -> np.ndarray:
-    """
-    Apply masking to observation based on ablation mode.
-
-    Args:
-        obs: 11-dimensional observation vector
-        mode: One of 'independent', 'comm', 'full'
-
-    Returns:
-        Masked observation
-    """
     masked_obs = obs.copy()
     # Obs format: [0-8: grid, 9: comm, 10: dist]
     
@@ -41,20 +31,7 @@ def apply_observation_mask(obs: np.ndarray, mode: str) -> np.ndarray:
 
 
 class MultiAgentTrainer:
-    """
-    Trainer for multi-agent DQN system.
-
-    Handles training loop, exploration, and network updates.
-    """
-
     def __init__(self, env: MultiAgentEnv, args):
-        """
-        Initialize trainer.
-
-        Args:
-            env: Multi-agent environment
-            args: Training arguments
-        """
         self.env = env
         self.args = args
 
@@ -83,18 +60,6 @@ class MultiAgentTrainer:
 
     def select_action(self, state: np.ndarray, network: nn.Module,
                       epsilon: float) -> Tuple[int, float]:
-        """
-        Select action using epsilon-greedy policy.
-
-        Args:
-            state: Agent observation (11-dimensional, may need masking)
-            network: Agent's DQN
-            epsilon: Exploration probability
-
-        Returns:
-            action: Selected action
-            comm_signal: Communication signal
-        """
         # Apply masking
         masked_state = apply_observation_mask(state, self.args.mode)
         state_tensor = torch.FloatTensor(masked_state).unsqueeze(0).to(self.device)
@@ -110,15 +75,6 @@ class MultiAgentTrainer:
         return action, comm_signal.item()
 
     def update_networks(self, batch_size: int) -> float:
-        """
-        Sample batch and update both agent networks.
-
-        Args:
-            batch_size: Size of training batch
-
-        Returns:
-            loss: Combined loss value
-        """
         if len(self.buffer) < batch_size:
             return 0.0
             
@@ -176,13 +132,6 @@ class MultiAgentTrainer:
         return total_loss.item()
 
     def train_episode(self) -> Tuple[float, bool]:
-        """
-        Run one training episode.
-
-        Returns:
-            episode_reward: Total reward for episode
-            success: Whether agents reached target
-        """
         obs_A, obs_B = self.env.reset()
         episode_reward = 0
         done = False
@@ -218,9 +167,6 @@ class MultiAgentTrainer:
         return episode_reward, success
 
     def train(self) -> None:
-        """
-        Main training loop.
-        """
         os.makedirs(os.path.join(self.args.output_dir, "agent_models"), exist_ok=True)
         os.makedirs(os.path.join(self.args.output_dir, "training_logs"), exist_ok=True)
         
@@ -275,16 +221,6 @@ class MultiAgentTrainer:
             print(f"Warning: Could not save TorchScript model: {e}")
 
     def evaluate(self, num_episodes: int = 10) -> Tuple[float, float]:
-        """
-        Evaluate current policy.
-
-        Args:
-            num_episodes: Number of evaluation episodes
-
-        Returns:
-            mean_reward: Average reward
-            success_rate: Fraction of successful episodes
-        """
         total_reward = 0
         success_count = 0
         
@@ -309,9 +245,6 @@ class MultiAgentTrainer:
 
 
 def main():
-    """
-    Parse arguments and run training.
-    """
     parser = argparse.ArgumentParser(description='Train Multi-Agent DQN')
 
     # Environment parameters
