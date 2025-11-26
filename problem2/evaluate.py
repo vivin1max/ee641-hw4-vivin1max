@@ -1,7 +1,3 @@
-"""
-Evaluation script for multi-agent DQN.
-"""
-
 import torch
 import numpy as np
 import matplotlib.pyplot as plt

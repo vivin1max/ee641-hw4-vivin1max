@@ -1,7 +1,3 @@
-"""
-Experience replay buffer for multi-agent DQN training.
-"""
-
 import numpy as np
 import random
 from typing import Tuple, List, Optional

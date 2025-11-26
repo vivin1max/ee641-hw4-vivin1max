@@ -1,7 +1,3 @@
-"""
-Training script for multi-agent DQN with communication.
-"""
-
 import torch
 import torch.nn as nn
 import torch.optim as optim

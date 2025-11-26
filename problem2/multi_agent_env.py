@@ -1,7 +1,3 @@
-"""
-Multi-agent gridworld environment with partial observations and communication.
-"""
-
 import numpy as np
 from typing import Tuple, Optional, List
 
